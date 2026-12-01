@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/system/bin/sh
 # shellcheck disable=SC2154
 KSU_BIN=/data/adb/ksud
 KSU_MODULES_DIR=/data/adb/modules

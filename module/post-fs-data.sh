@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/system/bin/sh
 # shellcheck disable=SC2154
 MODDIR=${0%/*}
 KSU_BIN=/data/adb/ksud

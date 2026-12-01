@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/system/bin/sh
 # shellcheck disable=SC2154
 PATH=/data/adb/ksu/bin:$PATH
 MODDIR=${0%/*}
