@@ -1,8 +1,9 @@
 {
   "upstream": "v0.0.77",
+  "fork": "v0.0.77.1",
   "upstream_zip": "BRENE-v0.0.77.zip",
   "translated_at": "2026-11-25",
   "languages": ["en", "zh"],
   "i18n_entries": 203,
-  "notes": "上游 webroot 原文存放在 upstream/webroot/，用于下次三方合并"
+  "notes": "上游 webroot 原文存放在 upstream/webroot/，用于下次三方合并。v0.0.77.1 是本 fork 的补丁版，只改了 module/ 下的脚本，未动上游 webroot。"
 }

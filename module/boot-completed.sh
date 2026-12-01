@@ -255,18 +255,22 @@ if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
 			[ -f "${EXCEPTIONS_FILE}" ] || return 1
 
 			local target="$1"
-			local line
+			local base line
+			base=$(basename "${target}")
 
 			while IFS= read -r line || [ -n "$line" ]; do
-				# Skip empty lines or comments
-				[[ -z "${line// /}" || "${line// /}" == "#"* ]] && continue
+				# Trim leading and trailing whitespace
+				line="${line#"${line%%[![:space:]]*}"}"
+				line="${line%"${line##*[![:space:]]}"}"
 
+				# Skip empty lines or comments
+				[[ -z "${line}" || "${line}" == "#"* ]] && continue
+
+				# Match either the full path or the bare name, wildcards allowed
 				# shellcheck disable=SC2254
-				case "$target" in
-					$line)
-						return 0
-						;;
-				esac
+				case "${target}" in ${line}) return 0 ;; esac
+				# shellcheck disable=SC2254
+				case "${base}" in ${line}) return 0 ;; esac
 			done < "$EXCEPTIONS_FILE"
 
 			return 1
@@ -277,7 +281,9 @@ if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
 			continue
 		fi
 
-		brene_sus_path_loop "${i}"
+		# Hide the path itself only. Recursive hiding (sus_path_loop) also wipes
+		# every child entry, which makes whole folders show up as empty files.
+		brene_sus_path "${i}"
 	done
 fi
 
@@ -293,6 +299,7 @@ if [[ "${config_paths_hiding__non_standard_sdcard_android}" == "1" ]]; then
 	fi
 
 	STANDARD_PATHS="data media obb"
+	EXCEPTIONS_FILE="${PERSISTENT_DIR}/hide_non_standard_sdcard_android_paths_exceptions.txt"
 	for i in /storage/emulated/0/Android/*; do
 		pass=0
 		for x in ${STANDARD_PATHS}; do
@@ -304,7 +311,38 @@ if [[ "${config_paths_hiding__non_standard_sdcard_android}" == "1" ]]; then
 
 		[[ "${pass}" == "1" ]] && continue
 
-		brene_sus_path_loop "${i}"
+		is_excluded() {
+			[ -f "${EXCEPTIONS_FILE}" ] || return 1
+
+			local target="$1"
+			local base line
+			base=$(basename "${target}")
+
+			while IFS= read -r line || [ -n "$line" ]; do
+				# Trim leading and trailing whitespace
+				line="${line#"${line%%[![:space:]]*}"}"
+				line="${line%"${line##*[![:space:]]}"}"
+
+				# Skip empty lines or comments
+				[[ -z "${line}" || "${line}" == "#"* ]] && continue
+
+				# Match either the full path or the bare name, wildcards allowed
+				# shellcheck disable=SC2254
+				case "${target}" in ${line}) return 0 ;; esac
+				# shellcheck disable=SC2254
+				case "${base}" in ${line}) return 0 ;; esac
+			done < "$EXCEPTIONS_FILE"
+
+			return 1
+		}
+
+		if is_excluded "$(basename "${i}")"; then
+			continue
+		fi
+
+		# Hide the path itself only. Recursive hiding (sus_path_loop) also wipes
+		# every child entry, which makes whole folders show up as empty files.
+		brene_sus_path "${i}"
 	done
 fi
 

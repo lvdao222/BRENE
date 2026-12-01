@@ -2,6 +2,9 @@
 
 # Supports SuSFS 2.2.0 and 2.3.0+
 
+- fix: 隐藏非标准 /sdcard 路径：例外清单写全路径不生效
+- fix: 隐藏非标准 /sdcard 路径：目录被递归隐藏后显示成 0 字节空文件
+- add: 隐藏非标准 /sdcard/Android 路径：支持例外清单
 - fix: Hide KernelSU directories: KernelSU manager crash
 - add: webui: Re-Malwack module (Recommended)
 - improve: better use "cmd package" instead of "pm"

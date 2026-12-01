@@ -1,7 +1,7 @@
 id=brene
 name=.BRENE - SUSFS
-version=v0.0.77
-versionCode=77
+version=v0.0.77.1
+versionCode=78
 author=rrr333nnn333, simonpunk, KOWX712
 description=KernelSU module with SUSFS support and more
 updateJson=https://raw.githubusercontent.com/lvdao222/BRENE/refs/heads/zh-i18n/update.json
