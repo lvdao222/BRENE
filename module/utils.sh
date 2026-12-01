@@ -18,7 +18,13 @@ brene_clone_perm() {
 		return 1
 	fi
 
-	read -r permission owner group < <(busybox stat -c "%a %U %G" "${FROM}")
+	# POSIX-safe: mksh (/system/bin/sh) has neither < <(...) nor <<< here-strings
+	STAT_LINE=$(busybox stat -c "%a %U %G" "${FROM}") || return 1
+	[ -n "${STAT_LINE}" ] || return 1
+	permission=${STAT_LINE%% *}
+	STAT_LINE=${STAT_LINE#* }
+	owner=${STAT_LINE%% *}
+	group=${STAT_LINE#* }
 
 	busybox chmod "${permission}" "${TO}"
 	busybox chown "${owner}":"${group}" "${TO}"
