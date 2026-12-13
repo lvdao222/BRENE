@@ -277,7 +277,7 @@ if [[ "${config_paths_hiding__non_standard_sdcard}" == "1" ]]; then
 		}
 
 		name=$(basename "${i}")
-		if is_excluded "$name"; then
+		if is_excluded "${i}"; then
 			continue
 		fi
 
@@ -336,7 +336,7 @@ if [[ "${config_paths_hiding__non_standard_sdcard_android}" == "1" ]]; then
 			return 1
 		}
 
-		if is_excluded "$(basename "${i}")"; then
+		if is_excluded "${i}"; then
 			continue
 		fi
 
