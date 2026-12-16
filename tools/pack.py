@@ -41,6 +41,8 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             z.writestr(zipfile.ZipInfo(arc + '/'), '')
         else:
             z.write(path, arc)
+    if not (MODULE / 'LICENSE').exists():
+        z.write(ROOT / 'LICENSE', 'LICENSE')
 
 print(f'\n打包完成: {out}  ({out.stat().st_size} bytes, {version})')
 with zipfile.ZipFile(out) as z:

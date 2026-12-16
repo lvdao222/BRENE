@@ -73,14 +73,26 @@
 					</div>
 				</div>
 
+				<p class="section-label">Detection vectors</p>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__tag--code">⚫ App list</span>
+							<span class="card-row__tag--code">⚫ Unlocked bootloader</span>
+							<span class="card-row__tag--code">⚫ Third party keybox, AOSP keybox (But useful to bypass some apps)</span>
+						</div>
+						<md-ripple></md-ripple>
+					</div>
+				</div>
+
 				<p class="section-label">Recommendations</p>
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
-							<span class="card-row__tag--code">- Global Umount modules enabled</span>
-							<span class="card-row__tag--code">- Use a file manager with root access. <a href="https://github.com/zhanghai/MaterialFiles">Material Files</a></span>
+							<span class="card-row__tag--code">⚫ Global Umount modules enabled</span>
+							<span class="card-row__tag--code">⚫ Use a file manager with root access. <a href="https://github.com/zhanghai/MaterialFiles">Material Files</a></span>
 							<span class="card-row__tag--code"
-								>-
+								>⚫
 								<a href="https://keybox.kowx712.cc/">Strong Keyboxes</a>
 							</span>
 						</div>
@@ -193,18 +205,6 @@
 						</div>
 						<md-ripple></md-ripple>
 					</div>
-
-					<div class="card-row" data-module="Re-Malwack">
-						<div class="card-row__body">
-							<span class="card-row__title">
-								<a href="https://github.com/ZG089/Re-Malwack">Re-Malwack</a>
-								-
-								<a href="https://t.me/Re_Malwack">Telegram</a>
-							</span>
-							<span class="card-row__sub status-text">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
 				</div>
 
 				<p class="section-label">Incompatible/Untested modules</p>
@@ -252,14 +252,6 @@
 					<div class="card-row" data-module="fgetpriority">
 						<div class="card-row__body">
 							<span class="card-row__title">fgetpriority</span>
-							<span class="card-row__sub status-text">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="ReSuSFS">
-						<div class="card-row__body">
-							<span class="card-row__title">ReSuSFS</span>
 							<span class="card-row__sub status-text">Status: Not installed</span>
 						</div>
 						<md-ripple></md-ripple>
@@ -339,14 +331,6 @@
 						<md-ripple></md-ripple>
 					</div>
 
-					<div class="card-row" data-module="zygisk_shamiko">
-						<div class="card-row__body">
-							<span class="card-row__title">Shamiko</span>
-							<span class="card-row__sub status-text">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
 					<div class="card-row" data-module="meta-nomount">
 						<div class="card-row__body">
 							<span class="card-row__title">NoMount Suite</span>
@@ -366,22 +350,6 @@
 					<div class="card-row" data-module="magic_mount_rs">
 						<div class="card-row__body">
 							<span class="card-row__title">Magic Mount-rs</span>
-							<span class="card-row__sub status-text">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="mountify">
-						<div class="card-row__body">
-							<span class="card-row__title">mountify</span>
-							<span class="card-row__sub status-text">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="meta-overlayfs">
-						<div class="card-row__body">
-							<span class="card-row__title">OverlayFS MetaModule</span>
 							<span class="card-row__sub status-text">Status: Not installed</span>
 						</div>
 						<md-ripple></md-ripple>
@@ -632,24 +600,6 @@
 						</div>
 						<md-switch icons id="spoof_vendor_security_patch_level_property"></md-switch>
 						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label">Spoof verified boot hash property</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="field-stack">
-							<md-outlined-text-field
-								id="vbh_text_field"
-								type="textarea"
-								label="Verified boot hash value"
-								rows="6"
-								placeholder="e.g. df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a (64 digits)"
-							></md-outlined-text-field>
-							<div class="btn-row">
-								<md-filled-button id="vbh_button">APPLY</md-filled-button>
-							</div>
-						</div>
 					</div>
 				</div>
 			</section>

@@ -40,7 +40,6 @@ const en = {
 	'toast.savedAndApplied': 'Saved and applied',
 	'toast.failedToLoad': 'Failed to load',
 	'toast.failedToUpdateConfig': 'Failed to update config',
-	'toast.failedToUpdateProp': 'Failed to update prop',
 
 	// ---- 内核信息 ----
 	'kernel.default': 'Default: {version}',
@@ -64,9 +63,13 @@ const en = {
 	'home.kernelVersion': 'Kernel version',
 	'home.androidVersion': 'Android version',
 	'home.customRom': 'Custom ROM',
+	'home.detectionVectors': 'Detection vectors',
+	'home.detectionAppList': '⚫ App list',
+	'home.detectionUnlockedBootloader': '⚫ Unlocked bootloader',
+	'home.detectionThirdPartyKeybox': '⚫ Third party keybox, AOSP keybox (But useful to bypass some apps)',
 	'home.recommendations': 'Recommendations',
-	'home.recGlobalUmount': '- Global Umount modules enabled',
-	'home.recFileManager': '- Use a file manager with root access.',
+	'home.recGlobalUmount': '⚫ Global Umount modules enabled',
+	'home.recFileManager': '⚫ Use a file manager with root access.',
 	'home.strongKeyboxes': 'Strong Keyboxes',
 	'home.checkIntegrityApi': 'Check Play Integrity API',
 	'home.checkIntegrityApiButton': 'Check',
@@ -122,9 +125,6 @@ const en = {
 	'spoof.spoofSystemPropertiesDesc': 'Spoof some system properties',
 	'spoof.spoofOsPatch': 'Spoof OS security patch level property',
 	'spoof.spoofVendorPatch': 'Spoof vendor security patch level property',
-	'spoof.vbHashSection': 'Spoof verified boot hash property',
-	'spoof.vbHashLabel': 'Verified boot hash value',
-	'spoof.vbHashPlaceholder': 'e.g. df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a (64 digits)',
 
 	// ---- SuSFS ----
 	'susfs.status': 'Status',
@@ -253,6 +253,10 @@ const en = {
 	'settings.languageSection': 'Language',
 	'settings.languageTitle': 'Interface language',
 	'settings.languageDesc': 'Choose the language used by this interface. The choice is saved on this device.',
+	'settings.aboutSection': 'Localization',
+	'settings.maintainer': 'Chinese localization and maintenance: lvdao222',
+	'settings.modifiedNotice': 'Modified from BRENE on 2026-12-17; released under AGPL-3.0.',
+	'settings.sourceCode': 'View modified source on GitHub',
 }
 
 const zh = {
@@ -279,7 +283,6 @@ const zh = {
 	'toast.savedAndApplied': '已保存并应用',
 	'toast.failedToLoad': '加载失败',
 	'toast.failedToUpdateConfig': '更新配置失败',
-	'toast.failedToUpdateProp': '更新属性失败',
 
 	// ---- 内核信息 ----
 	'kernel.default': '默认：{version}',
@@ -303,9 +306,13 @@ const zh = {
 	'home.kernelVersion': '内核版本',
 	'home.androidVersion': '安卓版本',
 	'home.customRom': '自定义 ROM',
+	'home.detectionVectors': '检测向量',
+	'home.detectionAppList': '⚫ 应用列表',
+	'home.detectionUnlockedBootloader': '⚫ 已解锁引导加载程序',
+	'home.detectionThirdPartyKeybox': '⚫ 第三方 keybox、AOSP keybox（但可用于绕过部分应用的检测）',
 	'home.recommendations': '建议',
-	'home.recGlobalUmount': '- 已启用全局卸载模块（Global Umount）',
-	'home.recFileManager': '- 请使用具备 root 权限的文件管理器',
+	'home.recGlobalUmount': '⚫ 已启用全局卸载模块（Global Umount）',
+	'home.recFileManager': '⚫ 请使用具备 root 权限的文件管理器',
 	'home.strongKeyboxes': '强键 Keybox',
 	'home.checkIntegrityApi': '检查 Play Integrity API',
 	'home.checkIntegrityApiButton': '检查',
@@ -361,9 +368,6 @@ const zh = {
 	'spoof.spoofSystemPropertiesDesc': '伪装部分系统属性',
 	'spoof.spoofOsPatch': '伪装系统安全补丁级别属性',
 	'spoof.spoofVendorPatch': '伪装厂商安全补丁级别属性',
-	'spoof.vbHashSection': '伪装验证启动哈希属性',
-	'spoof.vbHashLabel': '验证启动哈希值',
-	'spoof.vbHashPlaceholder': '例如 df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a（64 位十六进制）',
 
 	// ---- SuSFS ----
 	'susfs.status': '状态',
@@ -490,6 +494,10 @@ const zh = {
 	'settings.languageSection': '语言',
 	'settings.languageTitle': '界面语言',
 	'settings.languageDesc': '选择界面显示所用的语言，选择结果会保存在本机。',
+	'settings.aboutSection': '汉化与署名',
+	'settings.maintainer': '中文本地化与维护：lvdao222',
+	'settings.modifiedNotice': '基于 BRENE 修改，更新于 2026-12-17；以 AGPL-3.0 许可发布。',
+	'settings.sourceCode': '在 GitHub 查看修改版源码',
 }
 
 const messages = { en, zh }

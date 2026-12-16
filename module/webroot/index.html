@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,16 +74,33 @@
 					</div>
 				</div>
 
+				<p class="section-label" data-i18n="home.detectionVectors">Detection vectors</p>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<span class="card-row__tag--code" data-i18n="home.detectionAppList">⚫ App list</span>
+							<span class="card-row__tag--code" data-i18n="home.detectionUnlockedBootloader">⚫ Unlocked bootloader</span>
+							<span class="card-row__tag--code" data-i18n="home.detectionThirdPartyKeybox"
+								>⚫ Third party keybox, AOSP keybox (But useful to bypass some apps)</span
+							>
+						</div>
+						<md-ripple></md-ripple>
+					</div>
+				</div>
+
 				<p class="section-label" data-i18n="home.recommendations">Recommendations</p>
 				<div class="card-group">
 					<div class="card-row">
 						<div class="card-row__body">
+							<span class="card-row__tag--code" data-i18n="home.recGlobalUmount"
+								>⚫ Global Umount modules enabled</span
+							>
 							<span class="card-row__tag--code"
-								><span data-i18n="home.recFileManager">- Use a file manager with root access.</span>
+								><span data-i18n="home.recFileManager">⚫ Use a file manager with root access.</span>
 								<a href="https://github.com/zhanghai/MaterialFiles">Material Files</a></span
 							>
 							<span class="card-row__tag--code"
-								>-
+								>⚫
 								<a href="https://keybox.kowx712.cc/" data-i18n="home.strongKeyboxes">Strong Keyboxes</a>
 							</span>
 						</div>
@@ -196,18 +213,6 @@
 						</div>
 						<md-ripple></md-ripple>
 					</div>
-
-					<div class="card-row" data-module="Re-Malwack">
-						<div class="card-row__body">
-							<span class="card-row__title">
-								<a href="https://github.com/ZG089/Re-Malwack">Re-Malwack</a>
-								-
-								<a href="https://t.me/Re_Malwack">Telegram</a>
-							</span>
-							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
 				</div>
 
 				<p class="section-label" data-i18n="home.incompatibleModules">Incompatible/Untested modules</p>
@@ -255,14 +260,6 @@
 					<div class="card-row" data-module="fgetpriority">
 						<div class="card-row__body">
 							<span class="card-row__title">fgetpriority</span>
-							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="ReSuSFS">
-						<div class="card-row__body">
-							<span class="card-row__title">ReSuSFS</span>
 							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
 						</div>
 						<md-ripple></md-ripple>
@@ -342,14 +339,6 @@
 						<md-ripple></md-ripple>
 					</div>
 
-					<div class="card-row" data-module="zygisk_shamiko">
-						<div class="card-row__body">
-							<span class="card-row__title">Shamiko</span>
-							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
 					<div class="card-row" data-module="meta-nomount">
 						<div class="card-row__body">
 							<span class="card-row__title">NoMount Suite</span>
@@ -369,22 +358,6 @@
 					<div class="card-row" data-module="magic_mount_rs">
 						<div class="card-row__body">
 							<span class="card-row__title">Magic Mount-rs</span>
-							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="mountify">
-						<div class="card-row__body">
-							<span class="card-row__title">mountify</span>
-							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
-						</div>
-						<md-ripple></md-ripple>
-					</div>
-
-					<div class="card-row" data-module="meta-overlayfs">
-						<div class="card-row__body">
-							<span class="card-row__title">OverlayFS MetaModule</span>
 							<span class="card-row__sub status-text" data-i18n="common.statusNotInstalled">Status: Not installed</span>
 						</div>
 						<md-ripple></md-ripple>
@@ -651,26 +624,6 @@
 						</div>
 						<md-switch icons id="spoof_vendor_security_patch_level_property"></md-switch>
 						<md-ripple></md-ripple>
-					</div>
-				</div>
-
-				<p class="section-label" data-i18n="spoof.vbHashSection">Spoof verified boot hash property</p>
-				<div class="card-group">
-					<div class="card-row">
-						<div class="field-stack">
-							<md-outlined-text-field
-								id="vbh_text_field"
-								type="textarea"
-								data-i18n-label="spoof.vbHashLabel"
-								data-i18n-placeholder="spoof.vbHashPlaceholder"
-								label="Verified boot hash value"
-								rows="6"
-								placeholder="e.g. df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a (64 digits)"
-							></md-outlined-text-field>
-							<div class="btn-row">
-								<md-filled-button id="vbh_button" data-i18n="common.apply">APPLY</md-filled-button>
-							</div>
-						</div>
 					</div>
 				</div>
 			</section>
@@ -1168,6 +1121,29 @@
 							<span class="card-row__sub" data-i18n="settings.languageDesc">Choose the language used by this interface. The choice is saved on this device.</span>
 						</div>
 						<div class="lang-switch" id="language_switch"></div>
+					</div>
+				</div>
+
+				<p class="section-label" data-i18n="settings.aboutSection">Localization</p>
+				<div class="card-group">
+					<div class="card-row">
+						<div class="card-row__body">
+							<a
+								class="card-row__title credit-link"
+								href="https://github.com/lvdao222"
+								data-i18n="settings.maintainer"
+								>Chinese localization and maintenance: lvdao222</a
+							>
+							<span class="card-row__sub" data-i18n="settings.modifiedNotice"
+								>Modified from BRENE on 2026-12-17; released under AGPL-3.0.</span
+							>
+							<a
+								class="card-row__sub credit-link"
+								href="https://github.com/lvdao222/BRENE"
+								data-i18n="settings.sourceCode"
+								>View modified source on GitHub</a
+							>
+						</div>
 					</div>
 				</div>
 			</section>

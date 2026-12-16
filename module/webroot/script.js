@@ -423,9 +423,6 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 	document.getElementById('custom_uname_release').value = configValues['config_custom_uname_kernel_release']
 	document.getElementById('custom_uname_version').value = configValues['config_custom_uname_kernel_version']
 
-	// Verified Boot Hash
-	document.getElementById('vbh_text_field').value = configValues['config_spoof_verified_boot_hash']
-
 	// toggle
 	configs.forEach((config) => {
 		const configId = `config_${config.id}`
@@ -534,24 +531,6 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		unameRelease.value = 'default'
 		unameVersion.value = 'default'
 	}
-})()
-
-// Verified Boot Hash
-;(async () => {
-	const button = document.getElementById('vbh_button')
-	const textField = document.getElementById('vbh_text_field')
-
-	button.addEventListener('click', () => {
-		updateConfig2('config_spoof_verified_boot_hash', textField.value)
-
-		exec(`resetprop -n ro.boot.vbmeta.digest ${textField.value}`).then((result) => {
-			if (result.errno === 0) {
-				toast(t('toast.rebootNotRequired'))
-			} else {
-				toast(t('toast.failedToUpdateProp'))
-			}
-		})
-	})
 })()
 
 //

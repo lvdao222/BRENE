@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.78
+
+- 同步上游 BRENE v0.0.78：支持 SUSFS 2.2.0–2.5.0、新增 post-boot 阶段并更新检测项
+- webui: 新增检测向量与推荐项翻译，移除已验证启动哈希及已下线模块条目
+- 保留 fork 的 mksh/POSIX、脚本 shebang 和非标准 `/sdcard` 隐藏修复，并迁移至 `post-boot.sh`
+- 设置页新增汉化维护者署名、AGPL-3.0 声明与修改版源码入口；模块包附带 `LICENSE`
+
 ## v0.0.77.2
 
 - fix: `utils.sh` 兼容 mksh —— `read ... < <(...)` 是 bash 专属进程替换，

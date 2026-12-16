@@ -398,3 +398,14 @@ md-tabs {
 	color: var(--md-sys-color-on-primary);
 	font-weight: 600;
 }
+
+.credit-link {
+	width: fit-content;
+	color: var(--md-sys-color-primary);
+	text-decoration: none;
+}
+
+.credit-link:hover,
+.credit-link:focus-visible {
+	text-decoration: underline;
+}

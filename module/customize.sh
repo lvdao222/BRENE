@@ -39,6 +39,7 @@ fi
 
 cp -f "${MODPATH}/tools/susfs" "${DEST_BIN_DIR}"
 chmod +x "${MODPATH}/inotify.sh"
+chmod +x "${MODPATH}/post-boot.sh"
 chmod +x "${MODPATH}/remove_sus_dir.sh"
 chmod +x "${MODPATH}/remove_ksu_directory.sh"
 chmod 755 "${DEST_BIN_DIR}/susfs"
@@ -46,20 +47,11 @@ ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/sus"       # For development
 ln -sf "${DEST_BIN_DIR}/susfs" "${DEST_BIN_DIR}/ksu_susfs" # For compatibility
 
 susfs_version=$(${SUSFS_BIN} show version)
-if [[ "${susfs_version}" == "v2.4.0" || "${susfs_version}" == "v2.3.0" || "${susfs_version}" == "v2.2.0" ]]; then
+if [[ "${susfs_version}" == "v2.5.0" || "${susfs_version}" == "v2.4.0" || "${susfs_version}" == "v2.3.0" || "${susfs_version}" == "v2.2.0" ]]; then
 	echo "[✅] Detected SUSFS version: ${susfs_version}"
 else
 	abort "[❌] Not supported SUSFS version ${susfs_version}!"
 fi
-
-# Reset module description
-susfs_total_features=10
-susfs_variant=$(${SUSFS_BIN} show variant)
-susfs_features_number=$(${SUSFS_BIN} show enabled_features | wc -l)
-kernel_version=$(cat /proc/version | awk '{print $3}' | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
-description="KernelSU module with SUSFS support and more"
-status="Waiting for reboot ⏱️"
-${KSU_BIN} module config set override.description "[Status: ${status} | Kernel Version: ${kernel_version} | SUSFS: ${susfs_version} (${susfs_variant}) | SUSFS Kernel Features: ${susfs_features_number}/${susfs_total_features} enabled] ${description}"
 
 # Disable other SUSFS modules
 [[ -e "${KSU_MODULES_DIR}/susfs4ksu" ]] && {
@@ -123,3 +115,5 @@ mkdir -p "${PERSISTENT_DIR}/fake_files"
 if [[ "${KSU_HAS_HOT_INSTALL}" == true ]]; then
 	export MODULE_HOT_INSTALL_REQUEST=true
 fi
+
+update_module_description "Waiting for reboot ⏱️"
