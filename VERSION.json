@@ -1,9 +1,9 @@
 {
-  "upstream": "v0.0.78",
-  "fork": "v0.0.78",
-  "upstream_zip": "BRENE-v0.0.78.zip",
-  "translated_at": "2026-12-17",
+  "upstream": "v0.0.79",
+  "fork": "v0.0.79",
+  "upstream_zip": "BRENE-v0.0.79.zip",
+  "translated_at": "2026-12-26",
   "languages": ["en", "zh"],
-  "i18n_entries": 207,
-  "notes": "上游 webroot 原文存放在 upstream/webroot/，用于下次三方合并。v0.0.78 已同步上游新增检测向量、推荐项调整和功能删减。"
+  "i18n_entries": 214,
+  "notes": "上游 webroot 原文存放在 upstream/webroot/，用于下次三方合并。v0.0.79 已同步上游新增的 ADB socket 隐藏、验证启动哈希伪装、BreZygisk 卸载及多项文案与界面调整；Strong Keyboxes 保留英文。"
 }

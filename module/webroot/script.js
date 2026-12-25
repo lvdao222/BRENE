@@ -59,6 +59,7 @@ const configs = [
 	{ id: 'spoof_uname' },
 	{ id: 'spoof_hosts' },
 	{ id: 'hide_addon_d' },
+	{ id: 'hide_adb_socket' },
 	{ id: 'shrink_buffer_size' },
 	{ id: 'custom_spoof_uname' },
 	{ id: 'hide_suspicious_pty' },
@@ -67,7 +68,7 @@ const configs = [
 	{ id: 'spoof_libstagefright' },
 	{ id: 'hide_ksu_directories' },
 	{ id: 'hide_vector_injection' },
-	{ id: 'hide_third_party_apps' },
+	// { id: 'hide_third_party_apps' },
 	{ id: 'hide_custom_rom_paths' },
 	{ id: 'hide_custom_rom_paths_2' },
 	{ id: 'hide_framework_res_apk' },
@@ -87,8 +88,6 @@ const configs = [
 // ---- i18n: 先定语言、把静态文案翻好，再把内容显示出来，避免闪一下英文 ----
 initI18n()
 applyTranslations()
-
-document.querySelector('div.preload-hidden').classList.remove('preload-hidden')
 
 // 需要跟随语言重绘的动态内容：注册渲染函数，数据到了 / 语言变了都重绘一次
 const renderers = []
@@ -288,9 +287,6 @@ exec('ksud module list').then((result) => {
 			installedIncompatible.add(id)
 		})
 
-		// Integrity Box: 目录名与 data-module 不一致，单独判断
-		if (result.stdout.includes('Integrity-Box')) installedRecommended.add('playintegrityfix')
-
 		// Tricky Addon: 目录名与模块 id 不一致，单独判断
 		exec('[[ -e /data/adb/modules/TA_utl ]]').then((ta) => {
 			if (ta.errno === 0) installedRecommended.add('tricky_addon')
@@ -423,6 +419,9 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 	document.getElementById('custom_uname_release').value = configValues['config_custom_uname_kernel_release']
 	document.getElementById('custom_uname_version').value = configValues['config_custom_uname_kernel_version']
 
+	// Verified Boot Hash
+	document.getElementById('vbh_text_field').value = configValues['config_spoof_verified_boot_hash']
+
 	// toggle
 	configs.forEach((config) => {
 		const configId = `config_${config.id}`
@@ -531,6 +530,32 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		unameRelease.value = 'default'
 		unameVersion.value = 'default'
 	}
+})()
+
+// Verified Boot Hash
+;(async () => {
+	const button = document.getElementById('vbh_button')
+	const textField = document.getElementById('vbh_text_field')
+
+	button.addEventListener('click', () => {
+		updateConfig2('config_spoof_verified_boot_hash', textField.value)
+
+		exec(`resetprop -n ro.boot.vbmeta.digest ${textField.value}`).then((result) => {
+			if (result.errno === 0) {
+				toast(t('toast.rebootNotRequired'))
+			} else {
+				toast(t('toast.failedToUpdateProp'))
+			}
+		})
+	})
+
+	// textField.addEventListener('focus', () => {
+	// 	setTimeout(() => {
+	// 		window.scrollTo({
+	// 			top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight),
+	// 		})
+	// 	}, 500)
+	// })
 })()
 
 //
@@ -705,6 +730,23 @@ UNIQUE_EOF
 			toast(result.errno === 0 ? t('toast.successReboot') : result.stderr)
 		})
 	}
+})()
+
+// BreZygisk Unmount
+;(async () => {
+	const toggle = document.getElementById('brezygisk_unmount')
+
+	exec(`[[ -f /data/adb/brezygisk/unmount ]]`).then((result) => {
+		result.errno === 0 ? (toggle.selected = true) : (toggle.selected = false)
+	})
+
+	toggle.addEventListener('click', () => {
+		const enabled = toggle.selected
+		exec(`mkdir -p "/data/adb/brezygisk"`)
+		exec(`${enabled ? 'rm -f' : 'touch'} "/data/adb/brezygisk/unmount"`).then((result) => {
+			toast(result.errno === 0 ? t('toast.successReboot') : result.stderr)
+		})
+	})
 })()
 
 // Manual Kernel Umount

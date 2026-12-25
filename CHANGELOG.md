@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.0.79
+
+- 同步上游 BRENE v0.0.79：恢复验证启动哈希伪装，新增 BreZygisk Unmount 与隐藏 ADB socket，并更新模块检测列表及界面
+- webui: 补齐新增功能的中英文文案与错误提示，`Strong Keyboxes` 保留英文品牌名称
+- 保留 fork 的 mksh/POSIX、脚本 shebang 和非标准 `/sdcard` 路径隐藏修复，并维持递增的 `versionCode`
+
 ## v0.0.78
 
 - 同步上游 BRENE v0.0.78：支持 SUSFS 2.2.0–2.5.0、新增 post-boot 阶段并更新检测项

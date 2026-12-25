@@ -4,6 +4,7 @@
 BRENE
 SuSFS
 BreZygisk
+Strong Keyboxes
 BreWheel
 Telegram
 HMA-OSS
@@ -22,6 +23,7 @@ ReSuSFS
 Tricky Store / TEESimulator-RS / Tricky Store OSS / AlwaysStrong
 Oh My Keymint
 Yurikey Manager
+BetterKnownInstalled (BKI)
 ZNNext
 Integrity Box
 fgetpriority

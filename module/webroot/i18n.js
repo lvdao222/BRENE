@@ -40,6 +40,7 @@ const en = {
 	'toast.savedAndApplied': 'Saved and applied',
 	'toast.failedToLoad': 'Failed to load',
 	'toast.failedToUpdateConfig': 'Failed to update config',
+	'toast.failedToUpdateProp': 'Failed to update prop',
 
 	// ---- 内核信息 ----
 	'kernel.default': 'Default: {version}',
@@ -65,6 +66,7 @@ const en = {
 	'home.customRom': 'Custom ROM',
 	'home.detectionVectors': 'Detection vectors',
 	'home.detectionAppList': '⚫ App list',
+	'home.detectionClearAppData': '⚫ Clear app data',
 	'home.detectionUnlockedBootloader': '⚫ Unlocked bootloader',
 	'home.detectionThirdPartyKeybox': '⚫ Third party keybox, AOSP keybox (But useful to bypass some apps)',
 	'home.recommendations': 'Recommendations',
@@ -74,7 +76,7 @@ const en = {
 	'home.checkIntegrityApi': 'Check Play Integrity API',
 	'home.checkIntegrityApiButton': 'Check',
 	'home.recommendedModules': 'Recommended modules',
-	'home.incompatibleModules': 'Incompatible/Untested modules',
+	'home.incompatibleModules': 'Incompatible/Untested/Detectable modules',
 
 	// ---- Android ----
 	'android.developerOptions': 'Developer options',
@@ -93,13 +95,14 @@ const en = {
 	'android.shrinkBufferSizeDesc': 'Reduce CPU overhead and battery drain by shrinking buffer size',
 
 	// ---- Hiding ----
+	'hiding.hideAdbSocket': 'Hide ADB socket',
 	'hiding.hideKsuDirectories': 'Hide KernelSU directories',
 	'hiding.hideKsuDirectoriesDesc': 'E.g., /storage/emulated/0/Android/[data | obb | media]/me.weishu.kernelsu',
 	'hiding.hideThirdPartyApps': 'Hide third party apps',
 	'hiding.hideThirdPartyAppsDesc': 'Hide them using PRIORITY_UID_FILTER feature, HMA-OSS is needed for userspace side',
 	'hiding.hideCustomRecovery': 'Hide custom recovery',
 	'hiding.hideCustomRecoveryDesc': 'TWRP, OrangeFox',
-	'hiding.hideAllAppsUid10000': 'Hide all apps with uid >= 10000',
+	'hiding.hideAllAppsUid10000': 'Hide all app uids >= 10000',
 	'hiding.hideAllAppsUid10000Desc': 'Hide them using PRIORITY_UID_FILTER feature, HMA-OSS is needed for userspace side',
 	'hiding.hideNonStandardSdcard': 'Hide non-standard /sdcard paths',
 	'hiding.standardPaths': 'Standard paths:',
@@ -125,6 +128,10 @@ const en = {
 	'spoof.spoofSystemPropertiesDesc': 'Spoof some system properties',
 	'spoof.spoofOsPatch': 'Spoof OS security patch level property',
 	'spoof.spoofVendorPatch': 'Spoof vendor security patch level property',
+	'spoof.verifiedBootHashSection': 'Spoof verified boot hash property',
+	'spoof.verifiedBootHashValue': 'Verified boot hash value',
+	'spoof.verifiedBootHashPlaceholder':
+		'e.g. df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a (64 digits)',
 
 	// ---- SuSFS ----
 	'susfs.status': 'Status',
@@ -142,7 +149,7 @@ const en = {
 	'susfs.avcLogSpoofingDesc2':
 		'Enabling this may sometimes make developers hard to identify the cause when they are debugging with some permission or selinux issues, so users are advised to disable this when doing so',
 	'susfs.logs': 'SUSFS logs',
-	'susfs.logsDesc': 'Enable or disable SUSFS logs in kernel',
+	'susfs.logsDesc': 'SUSFS logs in kernel',
 	'susfs.manualMode': 'Manual mode',
 	'susfs.spoofUname': 'Spoof uname',
 	'susfs.spoofUnameDesc': "Spoof uname for all processes, set string to 'default' to imply the function to use original string",
@@ -204,7 +211,7 @@ const en = {
 	'rom.hideCustomRomPaths': 'Hide Custom ROM paths',
 	'rom.customRomTrouble': 'If your app does not work:',
 	'rom.disableUmountIfBroken': '- Disable umount (App Profile) (SUSFS 2.4.0 and older)',
-	'rom.useSusPathUidFilter': '- Use sus_path_uid_filter feature (SUSFS 2.4.0+)',
+	'rom.useSusPathUidFilter': '- Use SUS_PATH_UID_FILTER feature (SUSFS 2.4.0+)',
 	'rom.exampleWebBrowsers': 'Example: Web Browsers',
 	'rom.hideCustomRomPaths2': 'Hide Custom ROM paths (Extended)',
 	'rom.hideLineageStrings': 'Hide LineageOS strings',
@@ -219,7 +226,8 @@ const en = {
 
 	// ---- Advanced ----
 	'advanced.section': 'Advanced',
-	'advanced.removeSusDir': 'Remove suspicious directories in /sdcard/Android/[data | media | obb]',
+	'advanced.breZygiskUnmount': 'BreZygisk Unmount',
+	'advanced.removeSusDir': 'Remove suspicious directories in /sdcard/Android',
 	'advanced.removeSusDirDesc': 'Enter one package name per line',
 	'advanced.packageNames': 'Package names',
 	'advanced.fixDataLocalTmp': 'Fix /data/local/tmp inconsistencies',
@@ -246,8 +254,8 @@ const en = {
 
 	// ---- Info ----
 	'info.suspiciousMounts': 'Suspicious mounts',
+	'info.logs': 'Logs',
 	'info.breneLogs': 'BRENE logs',
-	'info.breneLogsDesc': 'Enable or disable BRENE logs',
 
 	// ---- Settings ----
 	'settings.languageSection': 'Language',
@@ -255,7 +263,7 @@ const en = {
 	'settings.languageDesc': 'Choose the language used by this interface. The choice is saved on this device.',
 	'settings.aboutSection': 'Localization',
 	'settings.maintainer': 'Chinese localization and maintenance: lvdao222',
-	'settings.modifiedNotice': 'Modified from BRENE on 2026-12-17; released under AGPL-3.0.',
+	'settings.modifiedNotice': 'Modified from BRENE on 2026-12-26; released under AGPL-3.0.',
 	'settings.sourceCode': 'View modified source on GitHub',
 }
 
@@ -283,6 +291,7 @@ const zh = {
 	'toast.savedAndApplied': '已保存并应用',
 	'toast.failedToLoad': '加载失败',
 	'toast.failedToUpdateConfig': '更新配置失败',
+	'toast.failedToUpdateProp': '更新属性失败',
 
 	// ---- 内核信息 ----
 	'kernel.default': '默认：{version}',
@@ -308,16 +317,17 @@ const zh = {
 	'home.customRom': '自定义 ROM',
 	'home.detectionVectors': '检测向量',
 	'home.detectionAppList': '⚫ 应用列表',
+	'home.detectionClearAppData': '⚫ 清除应用数据',
 	'home.detectionUnlockedBootloader': '⚫ 已解锁引导加载程序',
 	'home.detectionThirdPartyKeybox': '⚫ 第三方 keybox、AOSP keybox（但可用于绕过部分应用的检测）',
 	'home.recommendations': '建议',
 	'home.recGlobalUmount': '⚫ 已启用全局卸载模块（Global Umount）',
 	'home.recFileManager': '⚫ 请使用具备 root 权限的文件管理器',
-	'home.strongKeyboxes': '强键 Keybox',
+	'home.strongKeyboxes': 'Strong Keyboxes',
 	'home.checkIntegrityApi': '检查 Play Integrity API',
 	'home.checkIntegrityApiButton': '检查',
 	'home.recommendedModules': '推荐模块',
-	'home.incompatibleModules': '不兼容 / 未测试模块',
+	'home.incompatibleModules': '不兼容 / 未测试 / 可被检测的模块',
 
 	// ---- Android ----
 	'android.developerOptions': '开发者选项',
@@ -336,6 +346,7 @@ const zh = {
 	'android.shrinkBufferSizeDesc': '通过缩小缓冲区来降低 CPU 开销与耗电',
 
 	// ---- Hiding ----
+	'hiding.hideAdbSocket': '隐藏 ADB socket',
 	'hiding.hideKsuDirectories': '隐藏 KernelSU 目录',
 	'hiding.hideKsuDirectoriesDesc': '例如：/storage/emulated/0/Android/[data | obb | media]/me.weishu.kernelsu',
 	'hiding.hideThirdPartyApps': '隐藏第三方应用',
@@ -368,6 +379,10 @@ const zh = {
 	'spoof.spoofSystemPropertiesDesc': '伪装部分系统属性',
 	'spoof.spoofOsPatch': '伪装系统安全补丁级别属性',
 	'spoof.spoofVendorPatch': '伪装厂商安全补丁级别属性',
+	'spoof.verifiedBootHashSection': '伪装验证启动哈希属性',
+	'spoof.verifiedBootHashValue': '验证启动哈希值',
+	'spoof.verifiedBootHashPlaceholder':
+		'例如：df2352c282aj56e1489a3e220305hb827e54ba65a1293ab7409f2d46a3666b5a（64 位）',
 
 	// ---- SuSFS ----
 	'susfs.status': '状态',
@@ -385,7 +400,7 @@ const zh = {
 	'susfs.avcLogSpoofingDesc2':
 		'开启后开发者在排查权限或 SELinux 问题时可能更难定位原因，因此建议他们在调试期间关闭此功能',
 	'susfs.logs': 'SUSFS 日志',
-	'susfs.logsDesc': '开启或关闭内核中的 SUSFS 日志',
+	'susfs.logsDesc': '内核中的 SUSFS 日志',
 	'susfs.manualMode': '手动模式',
 	'susfs.spoofUname': '伪装 uname',
 	'susfs.spoofUnameDesc': '对所有进程伪装 uname；把字符串设为 default 表示改用原始字符串',
@@ -445,7 +460,7 @@ const zh = {
 	'rom.hideCustomRomPaths': '隐藏自定义 ROM 路径',
 	'rom.customRomTrouble': '如果你的应用无法正常工作：',
 	'rom.disableUmountIfBroken': '- 关闭卸载（应用配置）（SUSFS 2.4.0 及更早版本）',
-	'rom.useSusPathUidFilter': '- 使用 sus_path_uid_filter 功能（SUSFS 2.4.0+）',
+	'rom.useSusPathUidFilter': '- 使用 SUS_PATH_UID_FILTER 功能（SUSFS 2.4.0+）',
 	'rom.exampleWebBrowsers': '例如：网页浏览器',
 	'rom.hideCustomRomPaths2': '隐藏自定义 ROM 路径（扩展）',
 	'rom.hideLineageStrings': '隐藏 LineageOS 特征字符串',
@@ -460,7 +475,8 @@ const zh = {
 
 	// ---- Advanced ----
 	'advanced.section': '高级',
-	'advanced.removeSusDir': '移除 /sdcard/Android/[data | media | obb] 中的可疑目录',
+	'advanced.breZygiskUnmount': 'BreZygisk 卸载',
+	'advanced.removeSusDir': '移除 /sdcard/Android 中的可疑目录',
 	'advanced.removeSusDirDesc': '每行输入一个包名',
 	'advanced.packageNames': '包名',
 	'advanced.fixDataLocalTmp': '修复 /data/local/tmp 不一致问题',
@@ -487,8 +503,8 @@ const zh = {
 
 	// ---- Info ----
 	'info.suspiciousMounts': '可疑挂载',
+	'info.logs': '日志',
 	'info.breneLogs': 'BRENE 日志',
-	'info.breneLogsDesc': '开启或关闭 BRENE 日志',
 
 	// ---- Settings ----
 	'settings.languageSection': '语言',
@@ -496,7 +512,7 @@ const zh = {
 	'settings.languageDesc': '选择界面显示所用的语言，选择结果会保存在本机。',
 	'settings.aboutSection': '汉化与署名',
 	'settings.maintainer': '中文本地化与维护：lvdao222',
-	'settings.modifiedNotice': '基于 BRENE 修改，更新于 2026-12-17；以 AGPL-3.0 许可发布。',
+	'settings.modifiedNotice': '基于 BRENE 修改，更新于 2026-12-26；以 AGPL-3.0 许可发布。',
 	'settings.sourceCode': '在 GitHub 查看修改版源码',
 }
 

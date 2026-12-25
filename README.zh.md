@@ -4,8 +4,8 @@
 
 当前状态：
 
-- 上游基线：**v0.0.78**
-- fork 版本：**v0.0.78**
+- 上游基线：**v0.0.79**
+- fork 版本：**v0.0.79**
 - 支持语言：English / 简体中文
 - 许可证：AGPL-3.0
 
@@ -48,7 +48,7 @@ GitHub Actions 在推送 `v*` 标签后自动执行：
 准备上游官方 zip 后执行：
 
 ```sh
-python tools/sync-upstream.py BRENE-v0.0.78.zip
+python tools/sync-upstream.py BRENE-v0.0.79.zip
 node tools/check-i18n.mjs
 python tools/check-html.py
 python tools/pack.py
@@ -93,6 +93,7 @@ JavaScript 写入 DOM 的文本使用 `t('group.key')`，参数采用 `{name}` �
 - 两份词典的 key 集合必须完全一致
 - 占位符名称和数量必须一致
 - 品牌名、模块名和文件路径保留原文，并加入 `tools/allow-untranslated.txt`
+- `Strong Keyboxes` 必须保留英文原文，不要翻译成“强健 Keybox”“强键 Keybox”等写法
 
 设置页的汉化维护者署名、AGPL 声明和源码链接也属于 i18n 文案。
 

@@ -1,8 +1,6 @@
 import { exec, toast } from './assets/kernelsu.js'
 import './assets/mwc.js'
 
-document.querySelector('div.preload-hidden').classList.remove('preload-hidden')
-
 const MODDIR = '/data/adb/modules/brene'
 const PERSISTENT_DIR = '/data/adb/brene'
 const configs = [
@@ -60,6 +58,7 @@ const configs = [
 	{ id: 'spoof_uname' },
 	{ id: 'spoof_hosts' },
 	{ id: 'hide_addon_d' },
+	{ id: 'hide_adb_socket' },
 	{ id: 'shrink_buffer_size' },
 	{ id: 'custom_spoof_uname' },
 	{ id: 'hide_suspicious_pty' },
@@ -68,7 +67,7 @@ const configs = [
 	{ id: 'spoof_libstagefright' },
 	{ id: 'hide_ksu_directories' },
 	{ id: 'hide_vector_injection' },
-	{ id: 'hide_third_party_apps' },
+	// { id: 'hide_third_party_apps' },
 	{ id: 'hide_custom_rom_paths' },
 	{ id: 'hide_custom_rom_paths_2' },
 	{ id: 'hide_framework_res_apk' },
@@ -221,14 +220,6 @@ exec('ksud module list').then((result) => {
 		const moduleKey = row.getAttribute('data-module')
 		const statusSpan = row.querySelector('.status-text')
 
-		if (moduleKey === 'playintegrityfix') {
-			if (result.stdout.includes('Integrity-Box')) {
-				statusSpan.innerText = 'Status: Installed'
-				statusSpan.style.color = '#ff0000be'
-			}
-			continue
-		}
-
 		if (moduleIds.includes(moduleKey)) {
 			statusSpan.innerText = 'Status: Installed'
 			statusSpan.style.color = '#ff0000be'
@@ -344,6 +335,9 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 	document.getElementById('custom_uname_release').value = configValues['config_custom_uname_kernel_release']
 	document.getElementById('custom_uname_version').value = configValues['config_custom_uname_kernel_version']
 
+	// Verified Boot Hash
+	document.getElementById('vbh_text_field').value = configValues['config_spoof_verified_boot_hash']
+
 	// toggle
 	configs.forEach((config) => {
 		const configId = `config_${config.id}`
@@ -452,6 +446,32 @@ exec(`cat ${PERSISTENT_DIR}/config.sh`).then((result) => {
 		unameRelease.value = 'default'
 		unameVersion.value = 'default'
 	}
+})()
+
+// Verified Boot Hash
+;(async () => {
+	const button = document.getElementById('vbh_button')
+	const textField = document.getElementById('vbh_text_field')
+
+	button.addEventListener('click', () => {
+		updateConfig2('config_spoof_verified_boot_hash', textField.value)
+
+		exec(`resetprop -n ro.boot.vbmeta.digest ${textField.value}`).then((result) => {
+			if (result.errno === 0) {
+				toast('Reboot not required')
+			} else {
+				toast('Failed to update prop')
+			}
+		})
+	})
+
+	// textField.addEventListener('focus', () => {
+	// 	setTimeout(() => {
+	// 		window.scrollTo({
+	// 			top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight),
+	// 		})
+	// 	}, 500)
+	// })
 })()
 
 //
@@ -626,6 +646,23 @@ UNIQUE_EOF
 			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
 		})
 	}
+})()
+
+// BreZygisk Unmount
+;(async () => {
+	const toggle = document.getElementById('brezygisk_unmount')
+
+	exec(`[[ -f /data/adb/brezygisk/unmount ]]`).then((result) => {
+		result.errno === 0 ? (toggle.selected = true) : (toggle.selected = false)
+	})
+
+	toggle.addEventListener('click', () => {
+		const enabled = toggle.selected
+		exec(`mkdir -p "/data/adb/brezygisk"`)
+		exec(`${enabled ? 'rm -f' : 'touch'} "/data/adb/brezygisk/unmount"`).then((result) => {
+			toast(result.errno === 0 ? 'Success, reboot to apply' : result.stderr)
+		})
+	})
 })()
 
 // Manual Kernel Umount

@@ -1,7 +1,7 @@
 id=brene
 name=.BRENE - SUSFS
-version=v0.0.78
-versionCode=80
+version=v0.0.79
+versionCode=81
 author=rrr333nnn333, simonpunk, KOWX712
 description=Root hiding module for KernelSU with SUSFS support and more
 updateJson=https://raw.githubusercontent.com/lvdao222/BRENE/refs/heads/zh-i18n/update.json

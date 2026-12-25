@@ -20,7 +20,7 @@
 1. 静态文案：元素加 `data-i18n="group.key"`；`md-outlined-text-field` 的 label / placeholder 用 `data-i18n-label` / `data-i18n-placeholder`；元素原文保留上游英文作兜底。
 2. 动态文案（JS 写进 DOM 的）：`t('group.key')`，参数用 `{name}` 占位。凡是 exec 回调里写的文本，都要先把**状态**存进模块级变量，在 render 里再调 `t()`，禁止把已翻译字符串缓存起来（否则切语言不重绘）。
 3. 字典在 `module/webroot/i18n.js`：`en` 放上游英文原文，`zh` 放中文，key 分组前缀沿用 `common./toast./kernel./tab./home./android./hiding./spoof./susfs./rom./advanced./ksu./info./settings.`。
-4. 品牌名 / 模块名 / 文件路径不翻译；新出现的这类词加进 `tools/allow-untranslated.txt`。
+4. 品牌名 / 模块名 / 文件路径不翻译；新出现的这类词加进 `tools/allow-untranslated.txt`。`Strong Keyboxes` 是固定英文术语，中英文界面都必须原样保留，不要翻译成“强健 Keybox”“强键 Keybox”等写法。
 5. 语言切换 UI 与「设置」页签已存在（`#language_switch`、`data-tab="settings"`），不要挪位置、不要换成 md-outlined-select。
 
 **步骤（按顺序，每步都要看输出）**
